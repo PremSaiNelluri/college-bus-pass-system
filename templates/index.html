@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to College Bus Pass System</h1>
+        <p class="lead fs-3">Apply for your semester bus pass in seconds!</p>
+        <a href="/apply" class="btn btn-light btn-lg px-5 py-3 mt-4">Apply Now →</a>
+    </div>
+</section>
+
+<div class="container my-5">
+    <h3 class="mb-5 text-center fw-bold" style="color:#FFAFCC;">Available Bus Routes</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-5">
+        {% for route in routes %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="https://picsum.photos/800/500?random={{ loop.index + 30 }}" class="card-img-top" alt="{{ route.name }}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ route.name }}</h5>
+                    <p class="text-success fw-bold">{{ route.time }} • {{ route.fare }}</p>
+                    <p class="card-text flex-grow-1">{{ route.desc }}</p>
+                    <a href="/apply?route={{ route.name }}" class="btn btn-apply mt-auto">
+                        <i class="fas fa-bus me-2"></i>Apply for Bus Pass
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

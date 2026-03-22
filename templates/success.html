@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <h2 class="text-success mb-4">
+        <i class="fas fa-check-circle"></i> Application Submitted Successfully!
+    </h2>
+
+    <div class="card shadow mx-auto" style="max-width: 520px; border: none;">
+        <!-- Gradient header exactly like your screenshot -->
+        <div class="card-header text-center py-3" 
+             style="background: linear-gradient(90deg, #FFAFCC, #BDBEF5); color: white; font-weight: bold;">
+            COLLEGE BUS PASS
+        </div>
+        
+        <div class="card-body p-4">
+            <!-- YOUR REAL UPLOADED PHOTO (no placeholder) -->
+            <div class="text-center mb-4">
+                <img src="{{ url_for('static', filename='uploads/' + pass_data.photo) }}" 
+                     class="rounded-circle border border-5 border-white shadow" 
+                     width="190" height="190" 
+                     alt="Student Photo">
+            </div>
+
+            <div class="row text-start g-3">
+                <div class="col-6"><strong>Name:</strong><br>{{ pass_data.name }}</div>
+                <div class="col-6"><strong>Roll No:</strong><br>{{ pass_data.roll_no }}</div>
+                
+                <div class="col-6"><strong>Route:</strong><br>{{ pass_data.route }}</div>
+                <div class="col-6"><strong>Semester:</strong><br>{{ pass_data.semester }}</div>
+                
+                <div class="col-6"><strong>Mobile:</strong><br>{{ pass_data.mobile }}</div>
+                <div class="col-6"><strong>Email:</strong><br>{{ pass_data.email }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/my_passes" class="btn btn-primary px-4">View All My Passes</a>
+        <a href="/" class="btn btn-outline-secondary px-4 ms-3">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

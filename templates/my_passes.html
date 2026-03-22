@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">My Bus Pass Applications ({{ applications|length }})</h3>
+
+{% if applications %}
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Route</th>
+            <th>Semester</th>
+            <th>Mobile</th>
+            <th>Photo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.name }}</td>
+            <td>{{ app.roll_no }}</td>
+            <td>{{ app.route }}</td>
+            <td>{{ app.semester }}</td>
+            <td>{{ app.mobile }}</td>
+            <td>
+                <img src="{{ url_for('static', filename='uploads/' + app.photo) }}" 
+                     width="60" height="60" class="rounded-circle border" alt="">
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No passes applied yet.</div>
+{% endif %}
+{% endblock %}

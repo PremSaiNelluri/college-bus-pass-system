@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="card shadow">
+            <div class="card-header text-center py-4" style="background: linear-gradient(90deg, #FFAFCC, #BDBEF5); color: white;">
+                <h3><i class="fas fa-bus"></i> Bus Pass Application Form</h3>
+            </div>
+            <div class="card-body p-5">
+                <form id="applyForm" action="/submit" method="POST" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Roll Number</label>
+                            <input type="text" class="form-control" id="roll_no" name="roll_no" placeholder="AV.SC.U4AIE23134" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Mobile (10 digits)</label>
+                            <input type="text" class="form-control" id="mobile" name="mobile" maxlength="10" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Route (pre-selected)</label>
+                            <select class="form-select" id="route" name="route" required>
+                                {% for r in routes %}
+                                <option value="{{ r.name }}" 
+                                        {% if r.name == selected_route %}selected{% endif %}>
+                                    {{ r.name }} ({{ r.time }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Semester</label>
+                            <select class="form-select" name="semester" required>
+                                <option value="5" selected>Semester 5</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Upload Student Photo</label>
+                            <input type="file" class="form-control" name="photo" accept="image/*" required>
+                            <small class="text-muted">JPG or PNG only</small>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-apply text-white w-100 mt-5 py-3 fs-5">
+                        Submit Application <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+from flask import Flask, render_template, request, redirect, url_for, session
+
+app = Flask(__name__)
+app.secret_key = 'collegebuspass2026'   # Required for session
+
+# Temporary storage (as allowed in guidelines)
+applications = []
+
+# Hardcoded bus routes
+routes_list = [
+    {"name": "Route A: Vijayawada Central → College", "time": "7:00 AM", "fare": "₹500/semester", "desc": "Daily pickup from city center, covers all major stops."},
+    {"name": "Route B: Guntur → College", "time": "6:30 AM", "fare": "₹600/semester", "desc": "Express route for Guntur students, limited stops."},
+    {"name": "Route C: Hostel Block-1 → Campus", "time": "8:00 AM", "fare": "₹300/semester", "desc": "Internal shuttle for hostel residents."},
+    {"name": "Route D: Auto Nagar → College", "time": "7:30 AM", "fare": "₹450/semester", "desc": "Covers industrial area and Auto Nagar."},
+    {"name": "Route E: Benz Circle → College", "time": "7:15 AM", "fare": "₹550/semester", "desc": "Fastest route from city heart."}
+]
+
+@app.route('/')
+def home():
+    return render_template('index.html', routes=routes_list)
+
+@app.route('/apply')
+def apply_form():
+    return render_template('apply.html', routes=routes_list)
+
+@app.route('/submit', methods=['POST'])
+def submit():
+    data = {
+        'name': request.form['name'],
+        'roll_no': request.form['roll_no'],
+        'email': request.form['email'],
+        'mobile': request.form['mobile'],
+        'route': request.form['route'],
+        'semester': request.form['semester'],
+        'photo_url': request.form.get('photo_url', 'https://picsum.photos/300/300')
+    }
+    applications.append(data)
+    session['current_pass'] = data
+    return redirect(url_for('success'))
+
+@app.route('/success')
+def success():
+    data = session.get('current_pass')
+    if not data:
+        return redirect(url_for('home'))
+    return render_template('success.html', pass_data=data)
+
+@app.route('/my_passes')
+def my_passes():
+    return render_template('my_passes.html', applications=applications)
+
+if __name__ == '__main__':
+    app.run(debug=True)
